@@ -1,0 +1,12 @@
+# 🛡️ PAP Payroll: Institutional Exclusions
+node_modules/
+.env
+.gemini/
+PAY-ROLL/node_modules/
+PAY-ROLL/.env
+certs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store

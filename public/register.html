@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | PAP Pay Roll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 🛡️ HIGH-FIDELITY VECTOR UPLINK -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="flex-center login-bg">
+    <!-- 🖼️ INSTITUTIONAL BACKGROUND LAYER (High-Fidelity Signal Uplink) -->
+    <div class="bg-layer">
+        <img src="img1.jpeg" alt="Institutional Background" class="bg-image">
+    </div>
+
+    <div class="glass-card login-container scale-in">
+        <div class="login-header">
+            <img src="pap2.jpeg" alt="PAP Logo"
+                style="width: 70px; height: 70px; object-fit: contain; border-radius: 50%; display: block; margin: 0 auto 10px;">
+            <h1 style="font-size: 1.8rem; margin-bottom: 5px;">PAP Pay Roll System</h1>
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">Register your Email to access tuition records.</p>
+        </div>
+
+        <form id="registerForm" class="login-form">
+            <div class="input-group">
+                <input type="text" id="name" name="name" autocomplete="name" placeholder=" " required style="text-transform: capitalize;">
+                <label for="name">Full Name</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="studentId" name="studentId" placeholder=" " required>
+                <label for="studentId">Student ID</label>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" name="email" autocomplete="email" placeholder=" "
+                    required>
+                <label for="email">Email Address</label>
+            </div>
+
+            <div class="input-group">
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password"
+                        autocomplete="new-password" placeholder=" " required>
+                    <button type="button" id="togglePassword" class="eye-btn" aria-label="Toggle Password Visibility">
+                        <i id="eyeIcon" data-lucide="eye"></i>
+                    </button>
+                    <label for="password">Password</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary ripple">Sign up</button>
+            <div id="registerError" class="error-text hidden"></div>
+
+            <div class="text-center" style="margin-top: 1rem;">
+                <a href="index.html" class="forgot-link">Already have an account? Log in Now</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/register.js"></script>
+    <script>
+        // 🛡️ INSTITUTIONAL TITLE-CASE NORMALIZATION
+        const nameInput = document.getElementById('name');
+        nameInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            // Title Case: Capitalize first letter of every word
+            e.target.value = val.toLowerCase().replace(/(^\w|\s\w)/g, m => m.toUpperCase());
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

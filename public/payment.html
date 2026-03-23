@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | PAP Pay Roll System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <!-- 🛡️ HIGH-FIDELITY VECTOR UPLINK -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-bg">
+    <nav class="sidebar glass-panel">
+        <div class="logo-area" style="display: flex; align-items: center; gap: 10px; padding: 0 0 2rem;">
+            <img src="pap2.jpeg" alt="PAP Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div style="line-height: 1.1;">
+                <h2 style="font-size: 0.95rem; font-weight: 700;">PAP PAYROLL SYSTEM</h2>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Payment</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i data-lucide="file-text"></i> Tuition Fees</a></li>
+            <li><a href="payment.html" class="active"><i data-lucide="credit-card"></i> Make Payment</a></li>
+            <li><a href="history.html"><i data-lucide="history"></i> Payment History</a></li>
+            <li><a href="settings.html"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+
+        <div class="theme-switch" style="margin-top: auto; padding-top: 2rem;">
+            <label
+                style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 8px;">Portal
+                Theme</label>
+            <select id="themeSelect" class="smooth"
+                style="background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 0.5rem; width: 100%; font-size: 0.8rem; cursor: pointer; outline: none;">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌑 Dark</option>
+                <option value="system">🖥️ System</option>
+            </select>
+        </div>
+    </nav>
+
+    <main class="main-content fade-in-up">
+        <header class="top-header">
+            <div>
+                <h1>Payment Details</h1>
+                <p class="subtitle">Add or update your active payment method for tuition clearance.</p>
+            </div>
+        </header>
+
+        <section class="payment-section" style="max-width: 800px; margin: 0 auto; padding-top: 2rem;">
+
+            <div class="glass-card" style="padding: 2.5rem; border-radius: 16px;">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem;">Add a Payment Method</h3>
+                <form id="paymentForm" class="login-form">
+
+                    <div class="input-group">
+                        <select id="paymentType" class="styled-select" required
+                            style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 20px;">
+                            <option value="" disabled selected hidden></option>
+                            <option value="bank" style="background: var(--bg-main);">Bank Transfer</option>
+                            <option value="gcash" style="background: var(--bg-main);">GCash</option>
+                            <option value="maya" style="background: var(--bg-main);">PayMaya</option>
+                        </select>
+                        <label for="paymentType">Select Payment</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="accountName" placeholder=" " required>
+                        <label for="accountName">Full Name / Student ID</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" id="confirmationEmail" placeholder=" " required>
+                        <label for="confirmationEmail">Email Account</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="number" id="amountToPay" step="0.01" placeholder=" " required>
+                        <label for="amountToPay">Amount</label>
+                    </div>
+
+                    <!-- 🛡️ GCASH SECURE FIELDS (Reactive Signal) -->
+                    <div id="gcashDetails" class="hidden scale-in" style="margin-top: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1.25rem;">
+                        <h4 style="font-size: 0.85rem; color: #22c55e; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">GCash Verified Signal</h4>
+                        <div class="input-group">
+                            <input type="text" id="gcashNo" placeholder="" maxlength="11">
+                            <label for="gcashNo">GCash Registered Number</label>
+                        </div>
+                    </div>
+
+                    <!-- 🛡️ MAYA SECURE FIELDS (Reactive Signal) -->
+                    <div id="mayaDetails" class="hidden scale-in" style="margin-top: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1.25rem;">
+                        <h4 style="font-size: 0.85rem; color: #5b21b6; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Maya Verified Signal</h4>
+                        <div class="input-group">
+                            <input type="text" id="mayaNo" placeholder="" maxlength="11">
+                            <label for="mayaNo">Maya Registered Number</label>
+                        </div>
+                    </div>
+
+                    <!-- 🛡️ BANK-LINK SECURE FIELDS (Reactive Signal) -->
+                    <div id="bankDetails" class="hidden scale-in"
+                        style="margin-top: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1.25rem;">
+                        <h4
+                            style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+                            Card Details (Bank Signal Only)</h4>
+
+                        <div class="input-group">
+                            <input type="text" id="cardName" placeholder=" ">
+                            <label for="cardName">Cardholder Full Name</label>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <input type="text" id="cardExpiry" placeholder="" maxlength="5">
+                                <label for="cardExpiry">Expiry (MM/YY)</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="cardCVC" placeholder="" maxlength="3">
+                                <label for="cardCVC">CVV/CVC</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button type="submit" class="btn-primary ripple" style="width: 100%;">Submit Payment
+                            Details</button>
+                        <div id="paymentFeedback" class="text-center" style="margin-top: 15px; font-weight: 500;"></div>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- Master Footer -->
+        <footer class="main-footer">
+            <div class="footer-section footer-brand">
+                <div class="footer-logo-text">PAP PAYROLL</div>
+                <p class="footer-tagline">Providing automated secure financial services for the Professional Academy of
+                    the Philippines communities in Naga and across Cebu.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Portal Quicklinks</h4>
+                <nav class="footer-nav">
+                    <a href="dashboard.html">View Tuition</a>
+                    <a href="payment.html">Native Payment</a>
+                    <a href="history.html">Transaction Log</a>
+                    <a href="settings.html">Security Panel</a>
+                </nav>
+            </div>
+        </footer>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 PAP Systems & Services. Naga City, Cebu, Philippines.</span>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Security Protocols</a>
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Signal</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 🛰️ MULTI-PROVIDER SIGNAL REACTIVITY
+        const paymentType = document.getElementById('paymentType');
+        const bankDetails = document.getElementById('bankDetails');
+        const gcashDetails = document.getElementById('gcashDetails');
+        const mayaDetails = document.getElementById('mayaDetails');
+        
+        const bankInputs = bankDetails.querySelectorAll('input');
+        const gcashInputs = gcashDetails.querySelectorAll('input');
+        const mayaInputs = mayaDetails.querySelectorAll('input');
+
+        paymentType.addEventListener('change', (e) => {
+            const val = e.target.value;
+            
+            // Reset Signals
+            bankDetails.classList.add('hidden');
+            gcashDetails.classList.add('hidden');
+            mayaDetails.classList.add('hidden');
+            [...bankInputs, ...gcashInputs, ...mayaInputs].forEach(i => i.required = false);
+
+            if (val === 'bank') {
+                bankDetails.classList.remove('hidden');
+                bankInputs.forEach(i => i.required = true);
+            } else if (val === 'gcash') {
+                gcashDetails.classList.remove('hidden');
+                gcashInputs.forEach(i => i.required = true);
+            } else if (val === 'maya') {
+                mayaDetails.classList.remove('hidden');
+                mayaInputs.forEach(i => i.required = true);
+            }
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const feedback = document.getElementById('paymentFeedback');
+            const btn = this.querySelector('button');
+            const orgBtnText = btn.textContent;
+
+            const provider = document.getElementById('paymentType').value;
+            const accountName = document.getElementById('accountName').value;
+            const confirmationEmail = document.getElementById('confirmationEmail').value;
+            const amountToPay = document.getElementById('amountToPay').value;
+
+            btn.textContent = 'Processing Securely...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/pay', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ provider, accountName, confirmationEmail, amountToPay })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    feedback.textContent = '✅ Secure Tuition Receipt & Real-Time Alerts sent!';
+                    feedback.style.color = '#10b981'; // green color
+                    this.reset();
+                } else {
+                    feedback.textContent = '❌ Failed to connect: ' + (data.message || 'Unknown error');
+                    feedback.style.color = '#ef4444';
+                }
+            } catch (err) {
+                feedback.textContent = '❌ Native Server Connection Error!';
+                feedback.style.color = '#ef4444';
+            }
+
+            btn.textContent = orgBtnText;
+            btn.disabled = false;
+
+            // Remove feedback text
+            setTimeout(() => feedback.textContent = '', 5000);
+        });
+    </script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

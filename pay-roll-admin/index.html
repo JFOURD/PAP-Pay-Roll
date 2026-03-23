@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Gateway | PAP Pay Roll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/theme.js"></script>
+    <style>
+        /* 🚀 INSTITUTIONAL MOTION KEYFRAMES */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .smooth { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .scale-in { 
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+            opacity: 0;
+        }
+        
+        .fade-in-up { 
+            animation: fadeInUp 0.6s ease-out forwards; 
+            opacity: 0;
+        }
+
+        /* 🛰️ STAGGERED SIGNAL UPLINK */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* 🛰️ INPUT SIGNAL TRANSFORMATIONS */
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -5px;
+            left: 0;
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-group input:focus ~ .login-icon,
+        .input-group input:not(:placeholder-shown) ~ .login-icon {
+            opacity: 0;
+            transform: translateY(-50%) scale(0.8);
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="flex-center login-bg">
+    <!-- 🖼️ INSTITUTIONAL BACKGROUND LAYER (High-Fidelity Signal Uplink) -->
+    <div class="bg-layer">
+        <img src="img1.jpeg" alt="Institutional Background" class="bg-image" style="filter: brightness(0.4) contrast(1.1);">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);"></div>
+    </div>
+
+    <div class="glass-card login-container scale-in admin-login-box" style="width: 100%; max-width: 400px; padding: 3rem; border: 1px solid rgba(255,255,255,0.05);">
+        <div class="login-header text-center fade-in-up delay-1" style="margin-bottom: 2.5rem;">
+            <img src="pap.jpeg" alt="PAP Logo" style="width: 60px; height: 60px; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem;">Admin Portal</h1>
+            <p style="font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600;">Authorized Personnel Access</p>
+        </div>
+
+        <form id="adminLoginForm" class="login-form">
+            <div class="input-group fade-in-up delay-2" style="position: relative; margin-bottom: 2.5rem; padding-top: 20px;">
+                <input type="email" id="email" autocomplete="email" placeholder=" " required style="width: 100%; padding: 0.9rem 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); outline: none; transition: all 0.3s ease;">
+                <label for="email" style="position: absolute; left: 3rem; top: calc(50% + 10px); transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; pointer-events: none; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);"></label>
+                <i data-lucide="mail" class="login-icon" style="position: absolute; left: 1rem; top: calc(50% + 10px); transform: translateY(-50%); width: 18px; color: var(--text-muted); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none;"></i>
+            </div>
+
+            <div class="input-group fade-in-up delay-3" style="position: relative; margin-bottom: 3rem; padding-top: 20px;">
+                <input type="password" id="password" autocomplete="current-password" placeholder=" " required style="width: 100%; padding: 0.9rem 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); outline: none; transition: all 0.3s ease;">
+                <label for="password" style="position: absolute; left: 3rem; top: calc(50% + 10px); transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; pointer-events: none; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);"></label>
+                <i data-lucide="lock" class="login-icon" style="position: absolute; left: 1rem; top: calc(50% + 10px); transform: translateY(-50%); width: 18px; color: var(--text-muted); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none;"></i>
+            </div>
+
+            <button type="submit" class="btn-primary ripple fade-in-up delay-4" style="width: 100%; height: 50px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <i data-lucide="shield-check" style="width: 18px;"></i> Unlock Portal
+            </button>
+            <div id="loginError" class="error-text hidden" style="margin-top: 1.5rem; text-align: center; color: #ef4444; font-weight: 600; font-size: 0.85rem;"></div>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Verifying...';
+            btn.disabled = true;
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorDiv.textContent = '❌ AUTHENTICATION FAULT: ' + data.message;
+                    errorDiv.classList.remove('hidden');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                errorDiv.textContent = '❌ NATIVE SIGNAL ERROR';
+                errorDiv.classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

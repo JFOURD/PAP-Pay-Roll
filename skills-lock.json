@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "adk": {
+      "source": "botpress/skills",
+      "sourceType": "github",
+      "computedHash": "63714e63f96be860773ae884b09629abc118e0ba97bdf8e1c200d47534a271a9"
+    }
+  }
+}

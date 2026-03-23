@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | PAP Pay Roll System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="dashboard-bg">
+    <nav class="sidebar glass-panel">
+        <div class="logo-area" style="display: flex; align-items: center; gap: 10px; padding: 0 0 2rem;">
+            <img src="pap2.jpeg" alt="PAP Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div style="line-height: 1.1;">
+                <h2 style="font-size: 0.95rem; font-weight: 700;">PAP PAYROLL SYSTEM</h2>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Settings</span>
+            </div>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><span class="icon">📄</span> Tuition Fees</a></li>
+            <li><a href="payment.html"><span class="icon">💳</span> Make Payment</a></li>
+            <li><a href="history.html"><span class="icon">🏦</span> Payment History</a></li>
+            <li><a href="settings.html" class="active"><span class="icon">⚙️</span> Settings</a></li>
+        </ul>
+
+        <div class="theme-switch" style="margin-top: auto; padding-top: 2rem;">
+            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 8px;">Portal Theme</label>
+            <select id="themeSelect" class="smooth" style="background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 0.5rem; width: 100%; font-size: 0.8rem; cursor: pointer; outline: none;">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌑 Dark</option>
+                <option value="system">🖥️ System</option>
+            </select>
+        </div>
+    </nav>
+
+    <main class="main-content fade-in-up">
+        <header class="top-header">
+            <div>
+                <h1>Account Settings</h1>
+                <p class="subtitle">Securely update your portal preferences and profile details.</p>
+            </div>
+        </header>
+
+        <section class="settings-section" style="max-width: 900px; margin: 0 auto; padding-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            
+            <div class="glass-card" style="padding: 2rem; border-radius: 16px;">
+                <h3 style="margin-bottom: 20px;"><span class="icon" style="margin-right:8px;">🔒</span> Change Password</h3>
+                <form id="passwordForm" class="login-form">
+                    
+                    <div class="input-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="oldPassword" placeholder=" " required>
+                            <label for="oldPassword">Current Password</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="newPassword" placeholder=" " required style="width: 100%; padding-right: 40px;">
+                            <button type="button" class="eye-btn toggle-pwd" data-target="newPassword" aria-label="Toggle Password Visibility" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                                <span>
+                                    <svg fill="currentColor" viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7m0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" clip-rule="evenodd"></path>
+                                        <path fill-rule="evenodd" d="M5.677 7.756c3.537-3.675 9.11-3.675 12.646 0l3.395 3.526a1.054 1.054 0 0 1 0 1.436l-3.395 3.526c-3.426 3.56-8.764 3.671-12.31.334l-.336-.334-3.395-3.526a1.054 1.054 0 0 1 0-1.436zm11.206 1.386c-2.75-2.857-7.016-2.857-9.766 0L4.367 12l2.75 2.857c2.75 2.857 7.016 2.857 9.766 0L19.632 12z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <label for="newPassword">New Password</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder=" " required style="width: 100%; padding-right: 40px;">
+                            <button type="button" class="eye-btn toggle-pwd" data-target="confirmPassword" aria-label="Toggle Password Visibility" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                                <span>
+                                    <svg fill="currentColor" viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7m0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" clip-rule="evenodd"></path>
+                                        <path fill-rule="evenodd" d="M5.677 7.756c3.537-3.675 9.11-3.675 12.646 0l3.395 3.526a1.054 1.054 0 0 1 0 1.436l-3.395 3.526c-3.426 3.56-8.764 3.671-12.31.334l-.336-.334-3.395-3.526a1.054 1.054 0 0 1 0-1.436zm11.206 1.386c-2.75-2.857-7.016-2.857-9.766 0L4.367 12l2.75 2.857c2.75 2.857 7.016 2.857 9.766 0L19.632 12z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <label for="confirmPassword">Confirm New Password</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary ripple" style="width: 100%; margin-top: 10px;">Update Password</button>
+                    <div id="passwordFeedback" style="margin-top: 10px; text-align: center; font-weight:500;"></div>
+                </form>
+            </div>
+
+            <div class="glass-card" style="padding: 2.5rem; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px dashed var(--border);">
+                <span class="icon" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;">🔕</span>
+                <h3 style="margin-bottom: 10px; font-size: 1.1rem; color: var(--text-secondary);">Direct Alerts Locked</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 250px;">Institutional notifications are now managed autonomously via the Master Console.</p>
+            </div>
+            
+        </section>
+
+        <!-- Master Footer -->
+        <footer class="main-footer">
+            <div class="footer-section footer-brand">
+                <div class="footer-logo-text">PAP PAYROLL</div>
+                <p class="footer-tagline">Providing automated secure financial services for the Professional Academy of the Philippines.</p>
+            </div>
+            <div class="footer-section" style="text-align: right;">
+                <h4>Secured Command</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">Naga City, Cebu<br>24/7 Portal Security Monitoring</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Password Updater Simulation
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newPwd = document.getElementById('newPassword').value;
+            const confPwd = document.getElementById('confirmPassword').value;
+            const feedback = document.getElementById('passwordFeedback');
+
+            if (newPwd !== confPwd) {
+                feedback.textContent = '❌ Passwords do not match!';
+                feedback.style.color = '#ef4444'; 
+                return;
+            }
+
+            const btn = this.querySelector('button');
+            const orgText = btn.textContent;
+            btn.textContent = 'Updating...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                feedback.textContent = '✅ Password successfully updated!';
+                feedback.style.color = '#10b981';
+                this.reset();
+                btn.textContent = orgText;
+                btn.disabled = false;
+                setTimeout(() => feedback.textContent = '', 4000);
+            }, 1000);
+        });
+
+        // SMS Toggle Display Logic
+        // Initialize Password Eye Toggles
+        document.querySelectorAll('.toggle-pwd').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const targetInput = document.getElementById(targetId);
+                const span = this.querySelector('span');
+
+                if (targetInput.type === 'password') {
+                    targetInput.type = 'text';
+                    span.textContent = '🙈';
+                } else {
+                    targetInput.type = 'password';
+                    span.textContent = '👁️';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

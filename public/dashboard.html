@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PAP Pay Roll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <meta name="description" content="View digital payslips and computed earnings in the PAP Payroll system.">
+    <!-- 🛡️ HIGH-FIDELITY VECTOR UPLINK -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-bg">
+    <nav class="sidebar glass-panel">
+        <div class="logo-area" style="display: flex; align-items: center; gap: 10px; padding: 0 0 2rem;">
+            <img src="pap2.jpeg" alt="PAP Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div style="line-height: 1.1;">
+                <h2 style="font-size: 0.95rem; font-weight: 700;">PAP PAYROLL SYSTEM</h2>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active"><i data-lucide="file-text"></i> Tuition Fees</a></li>
+            <li><a href="payment.html"><i data-lucide="credit-card"></i> Make Payment</a></li>
+            <li><a href="history.html"><i data-lucide="history"></i> Payment History</a></li>
+            <li><a href="settings.html"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+
+        <div class="theme-switch" style="margin-top: auto; padding-top: 2rem;">
+            <label style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 8px;">Portal Theme</label>
+            <select id="themeSelect" class="smooth" style="background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 0.5rem; width: 100%; font-size: 0.8rem; cursor: pointer; outline: none;">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌑 Dark</option>
+                <option value="system">🖥️ System</option>
+            </select>
+        </div>
+    </nav>
+
+    <main class="main-content fade-in-up">
+        <header class="top-header">
+            <div>
+                <h1>Welcome Back</h1>
+                <p class="subtitle">Secure real-time automated tuition & payroll computation.</p>
+            </div>
+        </header>
+
+        <!-- Account Profile Section -->
+        <section class="profile-section" style="margin-bottom: 2rem;">
+            <div class="glass-card" style="display: flex; align-items: center; justify-content: space-between; border-left: 4px solid var(--primary);">
+                <div style="display: flex; align-items: center; gap: 1.25rem;">
+                    <div class="avatar avatar-icon" style="width: 54px; height: 54px; font-size: 1.6rem;"><i data-lucide="user" style="width: 28px; height: 28px;"></i></div>
+                    <div>
+                        <h2 style="font-size: 1.2rem; margin-bottom: 0.15rem;" id="profileName">Loading...</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.8rem;">
+                            <span id="profileRole">Student</span> | 
+                            ID: <span id="profileId" style="font-weight: 600; color: var(--text-primary); margin-left: 2px;">--</span>
+                        </p>
+                        <p id="profileEmail" style="color: var(--primary); font-size: 0.8rem; font-weight: 500;">--</p>
+                    </div>
+                </div>
+                <button id="logoutBtnDesktop" class="btn-secondary smooth" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Logout</button>
+            </div>
+        </section>
+
+        <section class="tuition-summary-section">
+
+
+
+
+            <div class="table-container glass-card" style="padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem;">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--text-primary);">
+                    <i data-lucide="book-open" style="margin-right: 8px;"></i> Recent Tuition Records</h3>
+                <div class="table-responsive">
+                    <table class="payslip-table">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border);">
+                                <th style="padding: 12px; font-weight: 600;">Date Paid</th>
+                                <th style="padding: 12px; font-weight: 600;">Payment Method</th>
+                                <th style="padding: 12px; font-weight: 600;">Tuition Fee</th>
+                                <th style="padding: 12px; font-weight: 600;">Miscellaneous</th>
+                                <th style="padding: 12px; font-weight: 600;">Discounts</th>
+                                <th style="padding: 12px; font-weight: 600;">Total Amount</th>
+                                <th style="text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tuitionTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center" style="padding: 2rem; color: var(--text-secondary);">
+                                    Loading secure records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Master Footer -->
+        <footer class="main-footer">
+            <div class="footer-section footer-brand">
+                <div class="footer-logo-text">PAP PAYROLL</div>
+                <p class="footer-tagline">Providing automated secure financial services for the Professional Academy of the Philippines communities in Naga and across Cebu.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Portal Quicklinks</h4>
+                <nav class="footer-nav">
+                    <a href="dashboard.html">View Tuition</a>
+                    <a href="payment.html">Native Payment</a>
+                    <a href="history.html">Transaction Log</a>
+                    <a href="settings.html">Security Panel</a>
+                </nav>
+            </div>
+            <div class="footer-section">
+                <h4>Institutional Hub</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">Professional Academy of the Philippines<br>Naga City, Cebu, Philippines<br>SEC Red No: 2026-PAP-FIN</p>
+            </div>
+        </footer>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 PAP Systems & Services. Engineered for Academic Excellence.</span>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Security Protocols</a>
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Signal</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Native Receipt Overlay Modal -->
+    <div id="receiptModal" class="modal-overlay hidden">
+        <div class="receipt-card scale-fade-in" id="receiptContent">
+            <div class="receipt-header">
+                <h3 style="font-size: 1.4rem; color: var(--text-primary);">Digital Tuition Receipt</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 5px;">Certified Authentic by PAP Master Systems</p>
+            </div>
+
+            <div class="receipt-data" style="margin-top: 25px;">
+                <div class="receipt-row">
+                    <span class="receipt-label">Student Name</span>
+                    <span class="receipt-val" id="recName" style="color: var(--text-primary);"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">ID Number</span>
+                    <span class="receipt-val" id="recId" style="color: var(--text-primary);"></span>
+                </div>
+                
+                <div style="margin: 1.5rem 0; padding: 1rem; background: var(--surface-hover); border-radius: 8px; border: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px;">
+                        <span style="color: var(--text-muted);">Base Tuition Fee:</span>
+                        <span id="recBaseTuition" style="color: var(--text-primary); font-weight: 600;">₱0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px;">
+                        <span style="color: var(--text-muted);">Miscellaneous:</span>
+                        <span id="recMisc" style="color: var(--text-primary); font-weight: 600;">₱0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                        <span style="color: var(--text-muted);">Applied Discount:</span>
+                        <span id="recDiscount" style="color: var(--danger); font-weight: 600;">-₱0.00</span>
+                    </div>
+                </div>
+
+                <div class="receipt-row">
+                    <span class="receipt-label">Reference No.</span>
+                    <span class="receipt-val" id="recRef" style="color: var(--primary); font-family: monospace;"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Date Processed</span>
+                    <span class="receipt-val" id="recDate" style="color: var(--text-primary);"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Mode of Payment</span>
+                    <span class="receipt-val" id="recMethod" style="color: var(--text-primary);"></span>
+                </div>
+
+                <div class="receipt-total" style="margin-top: 20px; padding-top: 15px; border-top: 2px dashed var(--border); border-bottom: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Verified Total Paid</span>
+                        <span id="recAmount" style="font-size: 1.6rem; font-weight: 800; color: var(--success);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt-actions" style="margin-top: 2.5rem; display: flex; gap: 1rem;">
+                <button id="downloadBtn" onclick="downloadPDF()" class="btn-primary ripple" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i data-lucide="download"></i> Download PDF
+                </button>
+                <button onclick="document.getElementById('receiptModal').classList.add('hidden')" class="btn-secondary ripple" style="width: 100px;">Close</button>
+            </div>
+            
+            <p style="text-align: center; font-size: 0.65rem; color: var(--text-muted); margin-top: 1.5rem;">
+                This document is electronically verified. No signature required.
+            </p>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

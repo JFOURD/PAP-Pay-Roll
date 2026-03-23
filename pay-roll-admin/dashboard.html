@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin Dashboard | PAP Pay Roll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/theme.js"></script>
+    <style>
+        @keyframes signalPulse {
+            0% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        .signal-active {
+            animation: signalPulse 2s infinite ease-in-out;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .signal-active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body class="dashboard-bg">
+    <nav class="sidebar">
+        <div class="logo-area">
+            <img src="pap.jpeg" alt="PAP Logo" style="width: 38px; height: 38px; border-radius: 10px;">
+            <div style="line-height: 1.1;">
+                <h2 style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em;">PAP</h2>
+                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">Management</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active"><i class="icon" data-lucide="layout-dashboard"></i>
+                    Dashboard</a></li>
+            <li><a href="students.html"><i class="icon" data-lucide="users"></i> Students</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div style="padding: 0.5rem 1rem;">
+                <label
+                    style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em; display: block; margin-bottom: 8px;">MASTER
+                    THEME</label>
+                <select id="themeSelect"
+                    style="width: 100%; background: #0a0a0a; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 10px; padding: 0.6rem; font-size: 0.8rem; font-weight: 500; outline: none; cursor: pointer; transition: all 0.3s ease; text-transform: capitalize;">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="system">System</option>
+                </select>
+            </div>
+            <a href="#" onclick="fetch('/api/logout', {method: 'POST'}).then(() => window.location.href = 'index.html')"
+                style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500;">
+                <i data-lucide="log-out" style="width: 18px;"></i> Log Out
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="elite-header">
+            <div class="search-bar">
+                <i data-lucide="search" style="width: 16px; color: var(--text-muted);"></i>
+                <input type="text" id="masterSearch" placeholder="Search Master Reference ID...">
+            </div>
+            <div class="header-actions">
+                <i data-lucide="bell" style="color: var(--text-secondary); cursor: pointer;"></i>
+                <i data-lucide="message-square" style="color: var(--text-secondary); cursor: pointer;"></i>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="pap.jpeg" alt="Admin"
+                        style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border);">
+                    <div style="line-height: 1.2;">
+                        <div style="font-size: 0.85rem; font-weight: 600;">Master Admin</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">Institutional Lead</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <h1
+            style="font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; margin-top: 1rem;">
+            <i class="icon" data-lucide="layout-dashboard"
+                style="color: var(--primary); width: 28px; height: 28px;"></i>
+            Master Dashboard
+        </h1>
+
+        <section class="stat-pills">
+            <div class="recap-card">
+                <div class="label" style="color: #8b5cf6;"><i data-lucide="credit-card" style="width: 14px;"></i>
+                    Monthly Payroll</div>
+                <div class="value" id="masterRevenue">₱ 0.00</div>
+                <div class="trend up" style="color: #8b5cf6; opacity: 0.8;">Institutional Revenue</div>
+                <!-- Mini Sparkline Placeholder -->
+                <div
+                    style="position: absolute; right: 20px; bottom: 20px; width: 120px; height: 40px; background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1)); border-bottom: 2px solid #8b5cf6; border-radius: 0 0 12px 0;">
+                </div>
+            </div>
+            <div class="recap-card">
+                <div class="label" style="color: #3b82f6;"><i data-lucide="activity" style="width: 14px;"></i> Global
+                    Transactions</div>
+                <div class="value" id="masterTransactions">0</div>
+                <div class="trend up" style="color: #3b82f6; opacity: 0.8;">Transmission Logged</div>
+                <div
+                    style="position: absolute; right: 20px; bottom: 20px; width: 120px; height: 40px; background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1)); border-bottom: 2px solid #3b82f6; border-radius: 0 0 12px 0;">
+                </div>
+            </div>
+            <div class="recap-card">
+                <div class="label" style="color: #f59e0b;"><i data-lucide="users" style="width: 14px;"></i> Total
+                    Students</div>
+                <div class="value" id="masterStudents">500</div>
+                <div class="trend" style="color: #f59e0b; opacity: 0.8;">Master Capacity</div>
+                <div
+                    style="position: absolute; right: 20px; bottom: 20px; width: 120px; height: 40px; background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.1)); border-bottom: 2px solid #f59e0b; border-radius: 0 0 12px 0;">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 🛡️ MASTER COMMAND CONSOLE: REAL-TIME UPDATES -->
+        <!-- ============================================== -->
+        <section class="master-command-center" style="margin-bottom: 2.5rem;">
+            <div class="glass-card"
+                style="padding: 2rem; border-radius: 16px; border-left: 5px solid var(--primary-color);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.25rem;"><span class="icon">🛰️</span> Master Messaging
+                            Console</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: var(--text-secondary);">Dispatch manual
+                            institutional signals and "Updates On Time" directly to student phones.</p>
+                    </div>
+                    <div id="signalBadge" onclick="testUplink()" class="signal-active"
+                        style="background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 6px 15px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+                        ⚡ SIGNAL ACTIVE</div>
+                </div>
+
+                <form id="broadcastForm"
+                    style="display: grid; grid-template-columns: 1fr 2fr auto; gap: 1rem; align-items: start;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">PORTAL
+                            NUMBER</label>
+                        <input type="tel" id="broadcastTarget" placeholder="09xxxxxxxxx" pattern="09[0-9]{9}"
+                            maxlength="11" required
+                            style="background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 0.75rem; font-size: 0.9rem; outline: none;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">INSTITUTIONAL
+                            UPDATE MESSAGE</label>
+                        <input type="text" id="broadcastMessage" placeholder="Type manual institutional update here..."
+                            required
+                            style="background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 0.75rem; font-size: 0.9rem; outline: none;">
+                    </div>
+                    <div style="display: flex; align-items: flex-end; height: 100%;">
+                        <button type="submit" class="btn-primary ripple"
+                            style="padding: 0.75rem 2rem; border-radius: 8px; font-weight: 700; height: 46px;">DISPATCH
+                            SIGNAL</button>
+                    </div>
+                </form>
+                <div id="broadcastFeedback" style="margin-top: 15px; font-size: 0.85rem; font-weight: 600;"></div>
+            </div>
+        </section>
+
+        <section class="master-records">
+            <div class="master-table-container">
+                <div class="table-header-row">
+                    <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;">All payment
+                    </h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-primary"
+                            style="background: #111; border: 1px solid var(--border); width: auto; padding: 0.5rem 1.25rem;"><i
+                                data-lucide="list-filter" style="width: 14px;"></i> Sort</button>
+                        <button class="btn-primary"
+                            style="background: #111; border: 1px solid var(--border); width: auto; padding: 0.5rem 1.25rem;"><i
+                                data-lucide="filter" style="width: 14px;"></i> Filter</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="payslip-table">
+                        <thead>
+                            <tr>
+                                <th>Number</th>
+                                <th>Person</th>
+                                <th>Payment Date</th>
+                                <th>Ref ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="masterTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                                    Loading Master Stream...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Admin Master Footer -->
+        <footer class="main-footer">
+            <div class="footer-section">
+                <div class="footer-logo-text">PAP MASTER CONSOLE</div>
+                <p class="footer-tagline">Authorized Personnel Access Only. Real-time auditing of student tuition
+                    transmissions for the Naga and Cebu campuses.</p>
+            </div>
+            <div class="footer-section" style="text-align: right;">
+                <h4>Institutional Security</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">Professional Academy of
+                    the Philippines<br>Naga City, Cebu<br>24/7 Digital Operations Mastery</p>
+            </div>
+        </footer>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Admin System Logic. SEC Reg No: 2026-PAP-FIN. All Rights Reserved.</span>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">System Status</a>
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Security Protocols</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        const tbody = document.getElementById('masterTableBody');
+        const searchInput = document.getElementById('masterSearch');
+        let searchDebounce = null;
+        let lastHistoryHash = "";
+
+        async function refreshMasterRecords(search = "") {
+            try {
+                // 1. Intercept Global Statistics (Recap)
+                const statsRes = await fetch('/api/admin/stats');
+                const stats = await statsRes.json();
+                if (stats.success) {
+                    document.getElementById('masterRevenue').textContent = `₱ ${parseFloat(stats.totalRevenue).toLocaleString()}`;
+                    document.getElementById('masterTransactions').textContent = stats.totalTransactions;
+                }
+
+                // 2. Intercept Consolidated History (All Records)
+                const url = search ? `/api/history?search=${encodeURIComponent(search)}` : '/api/history';
+                const res = await fetch(url);
+
+                if (res.status === 401) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                if (!res.ok) throw new Error("Backend Signal Interruption.");
+                const data = await res.json();
+
+                if (data.success) {
+                    const currentHash = JSON.stringify(data.data.length + (data.data[0]?.status || ""));
+                    if (currentHash === lastHistoryHash) return;
+                    lastHistoryHash = currentHash;
+
+                    if (data.data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 2.5rem; color: var(--text-muted); opacity: 0.6;">No global records transmitted yet. Waiting for signal...</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = '';
+                    data.data.forEach((record, index) => {
+                        const tr = document.createElement('tr');
+
+                        const dateRaw = new Date(record.createdAt);
+                        const dateFormatted = isNaN(dateRaw) ? 'Pending Signal' : dateRaw.toLocaleString('en-US', {
+                            timeZone: 'Asia/Manila', month: 'short', day: '2-digit', year: 'numeric'
+                        });
+
+                        tr.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>
+                                <div class="person-cell">
+                                    <div class="avatar-mini" style="background: linear-gradient(135deg, #818cf8, #9d5cf6); border: 1px solid rgba(255,255,255,0.1);"></div>
+                                    <div style="line-height: 1.2;">
+                                        <div style="font-weight: 600;">${record.studentId || "GUEST-SIGNAL"}</div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted);">${record.provider || "N/A"}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="font-size: 0.85rem; color: var(--text-secondary);">${dateFormatted}</td>
+                            <td style="font-family: monospace; color: var(--primary); font-size: 0.85rem;">${record.referenceNo || "ID-ERR"}</td>
+                            <td style="font-weight: bold;">₱ ${parseFloat(record.amount || 0).toLocaleString()}</td>
+                            <td>
+                                <span class="status-pill ${(record.status || "").toLowerCase() === 'approved' ? 'paid' : 'pending'}">
+                                    ${(record.status || "Pending").charAt(0).toUpperCase() + (record.status || "Pending").slice(1).toLowerCase()}
+                                </span>
+                            </td>
+                            <td>
+                                ${(record.status || "").toLowerCase() !== 'approved' ? `
+                                    <button onclick="approvePayment(${record.id}, this)" class="btn-primary ripple" style="padding: 6px 15px; font-size: 0.75rem; border-radius: 8px; width: auto;">Accept</button>
+                                ` : '<span style="color: #10b981; font-weight: 700; font-size: 0.75rem;"><i data-lucide="check-circle-2" style="width: 14px; vertical-align: middle;"></i> SYNCED</span>'}
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error("Master Console Intercept Fault:", err.message);
+                if (tbody.children.length < 2) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding: 2.5rem; color: #ef4444; font-weight: 600;">⚠️ INSTITUTIONAL SIGNAL INTERRUPT: Check Server Uplink.</td></tr>';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshMasterRecords();
+            setInterval(() => {
+                // Only auto-refresh if no search is active to prevent jitter
+                if (!searchInput.value.trim()) {
+                    refreshMasterRecords();
+                }
+            }, 10000); 
+
+            // 🛰️ MASTER SEARCH SIGNAL UPLINK
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchDebounce);
+                const query = e.target.value.trim();
+                
+                searchDebounce = setTimeout(() => {
+                    refreshMasterRecords(query);
+                }, 300); // Institutional Debounce: 300ms Pulse
+            });
+
+            // Institutional Master Clock Logic
+            const clockEl = document.getElementById('masterClock');
+            async function updateClock() {
+                try {
+                    const res = await fetch('/api/time');
+                    const data = await res.json();
+                    if (data.success) {
+                        const date = new Date(data.officialTime);
+                        clockEl.textContent = date.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' PHT';
+                    }
+                } catch (e) {
+                    // Fallback to local device time if server is silent
+                    clockEl.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' PHT';
+                }
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        });
+
+        async function approvePayment(id, btn) {
+            if (!confirm('Execute Master Approval for this Tuition Record? This will trigger a Real-Time SMS signal to the student.')) return;
+
+            const originalText = btn.textContent;
+            btn.textContent = 'Executing...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/approve-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ paymentId: id })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    btn.parentElement.innerHTML = '<span style="color: #10b981; font-weight: 700; font-size: 0.75rem;">✔️ PAID</span>';
+                } else {
+                    alert('❌ Master Console Error: ' + data.message);
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                alert('❌ Internal Signal Failure: Master Console unreachable.');
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // ==============================================
+        // 🛰️ MASTER BROADCAST SYSTEM LOGIC
+        // ==============================================
+        document.getElementById('broadcastForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const feedback = document.getElementById('broadcastFeedback');
+            const btn = this.querySelector('button');
+            const targetNumber = document.getElementById('broadcastTarget').value;
+            const message = document.getElementById('broadcastMessage').value;
+
+            btn.textContent = 'DISPATCHING...';
+            btn.disabled = true;
+            feedback.textContent = '';
+
+            try {
+                const res = await fetch('/api/admin/broadcast-sms', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ targetNumber, message })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    feedback.style.color = '#10b981';
+                    feedback.textContent = '✅ SIGNAL DEPLOYED: Institutional Update successfully transmitted.';
+                    this.reset();
+                } else {
+                    feedback.style.color = '#ef4444';
+                    feedback.textContent = '❌ SIGNAL INTERRUPT: ' + (data.message || 'Transmission failed.');
+                }
+            } catch (err) {
+                feedback.style.color = '#ef4444';
+                feedback.textContent = '❌ MASTER CONSOLE FAULT: Server uplink disconnected.';
+            }
+
+            btn.textContent = 'DISPATCH SIGNAL';
+            btn.disabled = false;
+            setTimeout(() => feedback.textContent = '', 5000);
+        });
+
+        async function testUplink() {
+            const badge = document.getElementById('signalBadge');
+            const originalText = badge.textContent;
+            badge.style.background = 'rgba(139, 92, 246, 0.2)';
+            badge.style.color = 'var(--primary-color)';
+            badge.textContent = '🔄 TESTING UPLINK...';
+
+            try {
+                const res = await fetch('/api/admin/stats'); // Use stats as a lightweight ping
+                if (res.ok) {
+                    badge.style.background = 'rgba(16, 185, 129, 0.25)';
+                    badge.style.color = '#10b981';
+                    badge.textContent = '✔️ UPLINK STABLE';
+                } else {
+                    throw new Error();
+                }
+            } catch (err) {
+                badge.style.background = 'rgba(239, 68, 68, 0.2)';
+                badge.style.color = '#ef4444';
+                badge.textContent = '❌ SIGNAL BROADCAST FAULT';
+            }
+
+            setTimeout(() => {
+                badge.style.background = 'rgba(16, 185, 129, 0.15)';
+                badge.style.color = '#10b981';
+                badge.textContent = '⚡ SIGNAL ACTIVE';
+            }, 3000);
+        }
+    </script>
+    <script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+    <script src="https://mediafiles.botpress.cloud/YOUR_BOT_ID_HERE/webchat/config.js" defer></script>
+</body>
+</html>

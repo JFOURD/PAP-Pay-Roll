@@ -1,0 +1,29 @@
+{
+  "name": "pap-pay-roll",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@botpress/client": "^1.38.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^10.6.2",
+    "helmet": "^8.1.0",
+    "mailtrap": "^4.5.1",
+    "mysql2": "^3.20.0",
+    "nodemailer": "^8.0.3",
+    "twilio": "^5.13.0"
+  }
+}
